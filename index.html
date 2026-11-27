@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sannik Mukherjee | Full Stack Web Developer</title>
+    <meta name="description" content="Portfolio of Sannik Mukherjee — Full Stack Web Developer building scalable web applications, role-based systems, and modern interfaces.">
+
+    <meta property="og:title" content="Sannik Mukherjee | Full Stack Web Developer">
+    <meta property="og:description" content="Explore projects, tech stack, and resume of Sannik Mukherjee.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/Profile_01.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {},
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030303;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 3D Perspective moved off body so position: fixed menus/modals stay crisp */
+        .stage-3d {
+            perspective: 1200px;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(147, 51, 234, 0.08) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .reveal-3d {
+            opacity: 0;
+            transform: translateY(80px) rotateX(20deg) scale(0.92) translateZ(-80px);
+            transform-origin: top center;
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-3d.active {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg) scale(1) translateZ(0);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        border-color 0.3s ease,
+                        background 0.3s ease,
+                        box-shadow 0.45s ease;
+            will-change: transform, border-color, box-shadow;
+            transform-style: preserve-3d;
+        }
+
+        .glass:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-10px) translateZ(20px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .profile-img-container {
+            position: relative;
+            padding: 4px;
+            background: linear-gradient(45deg, #3b82f6, #9333ea);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-link {
+            position: relative;
+            color: #9ca3af;
+            transition: color 0.3s ease;
+            padding-bottom: 5px;
+        }
+        .nav-link:hover { color: #ffffff; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        #typing::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="antialiased">
+
+<div class="bg-gradient"></div>
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-4" id="navbar">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 flex justify-between items-center">
+        <a href="#" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tighter shrink-0">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">SANNIK</span><span class="text-white">.DEV</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold uppercase tracking-widest">
+            <a href="#" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Tech</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <button type="button" onclick="openCvModal()" class="nav-link uppercase">CV</button>
+            <a href="#contact" class="px-6 py-2 bg-white/5 border border-white/10 rounded-full hover:bg-blue-600 hover:border-blue-600 transition-all duration-300 text-white transform hover:scale-105 shrink-0">Hire Me</a>
+        </div>
+
+        <!-- Mobile / Narrow Viewport Menu Button -->
+        <button id="menuBtn" type="button" class="lg:hidden text-2xl text-white focus:outline-none flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition w-11 h-11" aria-label="Open Menu" aria-expanded="false">
+            <span id="menuIcon">&#9776;</span>
+        </button>
+    </div>
+</nav>
+
+<!-- Full-Screen Mobile / Narrow Drawer -->
+<div id="mobileMenu" style="display: none;" class="fixed inset-0 z-50 bg-[#06060a] lg:hidden flex-col justify-between p-5 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="flex items-center justify-between border-b border-white/10 pb-4 shrink-0">
+        <a href="#" onclick="closeMenu()" class="text-xl font-extrabold tracking-tighter">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">SANNIK</span><span class="text-white">.DEV</span>
+        </a>
+        <button id="closeMenuBtn" type="button" class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 hover:bg-white/20 text-2xl text-white flex items-center justify-center transition" aria-label="Close Menu">
+            &#10005;
+        </button>
+    </div>
+
+    <div class="flex flex-col items-center justify-center gap-4 py-8 text-center w-full my-auto">
+        <a href="#" class="mobile-link block w-full max-w-xs py-2.5 text-xl font-bold text-white hover:text-blue-400 transition">Home</a>
+        <a href="#about" class="mobile-link block w-full max-w-xs py-2.5 text-xl font-bold text-white hover:text-blue-400 transition">About</a>
+        <a href="#skills" class="mobile-link block w-full max-w-xs py-2.5 text-xl font-bold text-white hover:text-blue-400 transition">Tech Stack</a>
+        <a href="#projects" class="mobile-link block w-full max-w-xs py-2.5 text-xl font-bold text-white hover:text-blue-400 transition">Projects</a>
+        <button type="button" onclick="closeMenu(); setTimeout(openCvModal, 120);" class="block w-full max-w-xs py-2.5 text-xl font-bold text-purple-300 hover:text-white transition">View &amp; Download CV</button>
+        <a href="#contact" class="mobile-link inline-block mt-2 text-white bg-blue-600 hover:bg-blue-500 transition px-8 py-3 rounded-full text-base font-semibold shadow-lg shadow-blue-600/25">Hire Me</a>
+    </div>
+
+    <div class="text-center text-xs text-gray-500 tracking-wider uppercase pt-3 border-t border-white/10 shrink-0">
+        Sannik Mukherjee &bull; Full Stack Web Developer
+    </div>
+</div>
+
+<div class="stage-3d">
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 pt-24 md:pt-20 relative text-center">
+        <div class="profile-img-container mb-8 reveal-3d">
+            <img src="./assets/Profile_01.jpg" alt="Sannik Mukherjee" class="w-32 h-32 md:w-44 md:h-44 rounded-full object-cover border-4 border-[#030303]">
+        </div>
+
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-4 md:mb-6 tracking-tight reveal-3d">
+            Full Stack <span class="text-blue-500">Developer.</span>
+        </h1>
+
+        <p class="text-base md:text-2xl text-gray-400 font-light mb-10 h-8 reveal-3d text-center w-full">
+            <span id="typing"></span>
+        </p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4 reveal-3d w-full sm:w-auto">
+            <a href="#projects" class="px-8 py-4 bg-blue-600 rounded-full font-bold hover:bg-blue-500 transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] text-center text-sm md:text-base transform hover:-translate-y-1">
+                View Projects
+            </a>
+
+            <button type="button" onclick="openCvModal()" class="px-8 py-4 bg-purple-600/20 border border-purple-500/40 text-purple-200 rounded-full font-bold hover:bg-purple-600 hover:text-white transition-all text-center text-sm md:text-base transform hover:-translate-y-1">
+                View &amp; Download CV
+            </button>
+
+            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-white/5 border border-white/10 rounded-full font-bold hover:bg-white/10 hover:border-white transition-all text-center text-sm md:text-base transform hover:-translate-y-1">
+                GitHub Profile
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 px-6 max-w-5xl mx-auto text-center relative">
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] h-[90%] bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur-[80px] -z-10 rounded-full pointer-events-none"></div>
+
+        <div class="glass p-8 sm:p-10 md:p-16 rounded-[2.5rem] border border-white/10 relative overflow-hidden group shadow-2xl reveal-3d">
+            <div class="absolute -top-4 -left-2 text-[150px] text-white/5 font-serif leading-none select-none group-hover:-translate-y-2 transition-transform duration-500">"</div>
+
+            <h2 class="text-sm md:text-base uppercase tracking-[0.4em] font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 mb-8 inline-block relative z-10">Introduction</h2>
+
+            <p class="text-2xl md:text-4xl lg:text-5xl font-medium leading-snug md:leading-tight text-gray-300 relative z-10">
+                I’m <span class="text-white font-bold">Sannik Mukherjee</span>, a Full-Stack Web Developer dedicated to building <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 font-black tracking-tight border-b-2 border-blue-500/30 pb-1">production-grade</span> web applications.
+            </p>
+            <p class="mt-8 text-lg md:text-2xl text-gray-400 relative z-10 font-light">
+                Building structured, scalable software systems and clean digital experiences across modern web stacks.
+            </p>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="py-24 md:py-32 px-6 bg-[#080808] border-y border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 md:mb-16 text-center reveal-3d">The Tech Stack</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass p-8 md:p-10 rounded-3xl reveal-3d" style="transition-delay: 50ms;">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl mb-6 flex items-center justify-center text-blue-400 font-bold text-xl">F</div>
+                    <h3 class="text-xl font-bold mb-3">Frontend &amp; UI</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">React.js, EJS, Tailwind CSS, Bootstrap 5, JavaScript (ES6+), HTML5/CSS3 with responsive UI design.</p>
+                </div>
+                <div class="glass p-8 md:p-10 rounded-3xl reveal-3d" style="transition-delay: 150ms;">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl mb-6 flex items-center justify-center text-purple-400 font-bold text-xl">B</div>
+                    <h3 class="text-xl font-bold mb-3">Backend &amp; APIs</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">Node.js, Express.js, RESTful APIs, Session &amp; JWT Auth, Role-Based Access Control (RBAC), Java, Git.</p>
+                </div>
+                <div class="glass p-8 md:p-10 rounded-3xl reveal-3d" style="transition-delay: 250ms;">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-xl mb-6 flex items-center justify-center text-green-400 font-bold text-xl">D</div>
+                    <h3 class="text-xl font-bold mb-3">Databases &amp; Cloud</h3>
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed">MongoDB, Mongoose, SQL, schema modeling, query optimization, and cloud storage integrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 md:py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-4 reveal-3d">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-center md:text-left">Featured Projects</h2>
+                    <p class="text-gray-400 mt-2 text-sm md:text-base text-center md:text-left">Selected web applications, backend systems, and practical utilities.</p>
+                </div>
+                <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-4 self-center md:self-auto">
+                    See All on GitHub &rarr;
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass p-8 md:p-10 rounded-[2rem] flex flex-col justify-between reveal-3d">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-xs mb-5">
+                            01 / Full Stack System
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3">Role-Based User &amp; Access System</h3>
+                        <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                            Full-stack authentication and user management application featuring role-based permissions, session/token handling, profile &amp; avatar updates, and activity tracking.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">Node.js</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">Express</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">MongoDB</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">EJS &amp; Bootstrap</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">GitHub Repo</a>
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 transition">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 md:p-10 rounded-[2rem] flex flex-col justify-between reveal-3d" style="transition-delay: 100ms;">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 font-mono text-xs mb-5">
+                            02 / Web Platform
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3">Novaris Web &amp; Student Portal</h3>
+                        <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                            Responsive web platform and learning workflow designed for structured training modules, applicant onboarding, and clean modern UI interactions.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">React</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">Tailwind CSS</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">REST API</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">GitHub Repo</a>
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 transition">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 md:p-10 rounded-[2rem] flex flex-col justify-between reveal-3d" style="transition-delay: 150ms;">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs mb-5">
+                            03 / Utility &amp; Tools
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3">Notes &amp; Diagram PDF Converter</h3>
+                        <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                            Student-focused web utility that converts typed notes and visual diagrams into clean, printable, and downloadable PDF documents.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">JavaScript</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">Tailwind CSS</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">PDF Export</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">GitHub Repo</a>
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 transition">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 md:p-10 rounded-[2rem] flex flex-col justify-between reveal-3d" style="transition-delay: 200ms;">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-mono text-xs mb-5">
+                            04 / Interactive Web App
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-3">Smart Focus Clock &amp; Workspace</h3>
+                        <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                            Interactive web workspace combining real-time clock views, focus audio controls, and responsive session management.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">Node.js</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">MongoDB</span>
+                            <span class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-gray-300">ES6+</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">GitHub Repo</a>
+                            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 transition">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 md:py-32 px-6 text-center reveal-3d">
+        <h2 class="text-4xl md:text-7xl font-bold mb-8 md:mb-10">Let's build<br>something great.</h2>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="mailto:mukherjeesannik43@gmail.com?subject=Let's%20Work%20Together&body=Hi%20Sannik,%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20wanted%20to%20get%20in%20touch."
+               class="inline-block px-10 md:px-12 py-4 md:py-5 bg-white text-black font-black rounded-full hover:bg-blue-500 hover:text-white transition-all duration-300 transform hover:scale-110 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(59,130,246,0.6)]">
+                SEND AN EMAIL
+            </a>
+            <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer"
+               class="inline-block px-8 py-4 md:py-5 bg-white/5 border border-white/15 text-white font-bold rounded-full hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1">
+                GITHUB
+            </a>
+        </div>
+        <p class="mt-8 text-gray-500 text-sm">Or directly email at <span class="text-gray-300">mukherjeesannik43@gmail.com</span></p>
+    </section>
+</div>
+
+<!-- CV Modal with Top New Tab & Download CV + Clean Document Sheet -->
+<div id="cvModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-xl p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="bg-[#09090d] border border-white/15 rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-[0_25px_90px_rgba(0,0,0,0.85)]">
+
+        <!-- Top Bar: Title + New Tab + Download CV -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-white/10 bg-[#101017] shrink-0">
+            <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center font-bold text-sm">CV</span>
+                <div>
+                    <h3 id="cvModalTitle" class="text-base sm:text-lg font-bold text-white leading-tight">Sannik Mukherjee</h3>
+                    <p class="text-xs text-gray-400">Curriculum Vitae &bull; Resume</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <a href="./assets/Sannik_Mukherjee_Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-xs sm:text-sm font-semibold rounded-xl transition">
+                    New Tab
+                </a>
+                <a href="./assets/Sannik_Mukherjee_Resume.pdf" download="Sannik_Mukherjee_Resume.pdf" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-lg shadow-blue-600/25 transition">
+                    Download CV
+                </a>
+                <button type="button" onclick="closeCvModal()" class="w-9 h-9 bg-white/10 hover:bg-white/20 text-white text-base font-bold rounded-xl flex items-center justify-center transition" aria-label="Close CV Modal">
+                    &#10005;
+                </button>
+            </div>
+        </div>
+
+        <!-- Middle Document Sheet View -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8 bg-[#3a3b3e]">
+            <div class="max-w-3xl mx-auto bg-white text-gray-900 shadow-2xl rounded-sm p-6 sm:p-10 space-y-6 text-left">
+
+                <!-- Header -->
+                <div class="space-y-2 border-b border-gray-200 pb-5">
+                    <h4 class="text-3xl font-extrabold tracking-tight text-gray-950">Sannik Mukherjee</h4>
+                    <p class="text-sm font-bold text-gray-800">Full Stack Web Developer (MERN Stack)</p>
+                    <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                        Salkia, Howrah, West Bengal, India <span class="text-gray-400">|</span> +91 7044940122 <span class="text-gray-400">|</span>
+                        <a href="mailto:mukherjeesannik43@gmail.com" class="text-blue-700 underline">mukherjeesannik43@gmail.com</a> <span class="text-gray-400">|</span>
+                        <span class="font-semibold text-gray-800">LinkedIn:</span>
+                        <a href="https://www.linkedin.com/in/sannik-mukherjee-81982b32b/" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline break-all">linkedin.com/in/sannik-mukherjee-81982b32b</a> <span class="text-gray-400">|</span>
+                        <span class="font-semibold text-gray-800">GitHub:</span>
+                        <a href="https://github.com/San041174" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline break-all">github.com/San041174</a> <span class="text-gray-400">|</span>
+                        <span class="font-semibold text-gray-800">Portfolio:</span>
+                        <a href="https://sannik.netlify.app" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline break-all">sannik.netlify.app</a>
+                    </p>
+                </div>
+
+                <!-- Professional Summary -->
+                <div>
+                    <h5 class="text-base font-bold text-gray-950 mb-2">Professional Summary</h5>
+                    <p class="text-sm text-gray-800 leading-relaxed">
+                        Motivated and results-driven BCA graduate with a strong foundation in computer science and modern web development. Proficient in the MERN stack (MongoDB, Express.js, React, Node.js), HTML5, CSS3, Tailwind CSS, and JavaScript (ES6+) with hands-on experience building responsive interfaces, RESTful APIs, and role-based access workflows.
+                    </p>
+                </div>
+
+                <!-- Technical Skills -->
+                <div>
+                    <h5 class="text-base font-bold text-gray-950 mb-3">Technical Skills</h5>
+                    <div class="overflow-x-auto border-t border-gray-200">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-gray-200 text-gray-900 font-bold">
+                                    <th class="py-2.5 pr-4 w-44">Category</th>
+                                    <th class="py-2.5 pl-2">Skills &amp; Competencies</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-gray-800">
+                                <tr>
+                                    <td class="py-2.5 pr-4 font-bold text-gray-900">Languages</td>
+                                    <td class="py-2.5 pl-2">JavaScript (ES6+), HTML5, CSS3, SQL, Java, C</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 pr-4 font-bold text-gray-900">Frontend</td>
+                                    <td class="py-2.5 pl-2">React.js, Tailwind CSS, Bootstrap 5, EJS, Responsive Design, DOM Manipulation</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 pr-4 font-bold text-gray-900">Backend &amp; APIs</td>
+                                    <td class="py-2.5 pl-2">Node.js, Express.js, RESTful APIs, Session &amp; JWT Auth, Role-Based Access Control (RBAC)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 pr-4 font-bold text-gray-900">Databases &amp; Tools</td>
+                                    <td class="py-2.5 pl-2">MongoDB, Mongoose, MySQL, Git, GitHub, VS Code, Netlify, Vercel</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <h5 class="text-base font-bold text-gray-950 mb-2">Education</h5>
+                    <div class="border-t border-gray-200 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm text-gray-800">
+                        <div>
+                            <p class="font-bold text-gray-950">Bachelor of Computer Applications (BCA)</p>
+                            <p class="text-gray-700 text-xs sm:text-sm">Techno Main Salt Lake, Kolkata</p>
+                        </div>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-800">CGPA: 7.10</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="py-8 px-6 border-t border-white/5 text-center text-gray-600 text-xs md:text-sm tracking-widest uppercase bg-[#010101]">
+    &copy; 2026 Sannik Mukherjee — Crafted with Code.
+</footer>
+
+<script>
+    // Typing Animation
+    const text = "Full Stack Web Developer | MERN & Web Systems";
+    let i = 0;
+    function typing() {
+        const el = document.getElementById("typing");
+        if (el && i < text.length) {
+            el.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 60);
+        }
+    }
+    setTimeout(typing, 500);
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            nav.classList.add('bg-[#030303]/90', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-3');
+            nav.classList.remove('py-4');
+        } else {
+            nav.classList.remove('bg-[#030303]/90', 'backdrop-blur-xl', 'border-b', 'border-white/5', 'py-3');
+            nav.classList.add('py-4');
+        }
+    });
+
+    // Mobile / Narrow Drawer Controls
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let isMenuOpen = false;
+
+    function openMenu() {
+        isMenuOpen = true;
+        mobileMenu.style.display = 'flex';
+        menuBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        isMenuOpen = false;
+        mobileMenu.style.display = 'none';
+        menuBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = 'auto';
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    closeMenuBtn.addEventListener('click', closeMenu);
+
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (isMenuOpen) closeMenu();
+        });
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024 && isMenuOpen) {
+            closeMenu();
+        }
+    });
+
+    // CV Modal Controls
+    const cvModal = document.getElementById('cvModal');
+    function openCvModal() {
+        cvModal.classList.remove('hidden');
+        cvModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCvModal() {
+        cvModal.classList.add('hidden');
+        cvModal.classList.remove('flex');
+        if (!isMenuOpen) {
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    cvModal.addEventListener('click', (e) => {
+        if (e.target === cvModal) closeCvModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (!cvModal.classList.contains('hidden')) {
+                closeCvModal();
+            } else if (isMenuOpen) {
+                closeMenu();
+            }
+        }
+    });
+
+    // 3D Scroll Reveal Observer
+    const observerOptions = {
+        threshold: 0.05,
+        rootMargin: "0px 0px -80px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                setTimeout(() => {
+                    entry.target.style.transitionDelay = '0ms';
+                }, 1000);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-3d').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
